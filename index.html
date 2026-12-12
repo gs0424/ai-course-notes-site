@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="AI 人工智能课程综合学习笔记：AI 认知、工具协作、GitHub 实践与资源环境项目闭环。"
+  >
+  <meta name="theme-color" content="#153d2f">
+  <title>AI 课程综合学习笔记 · 林野课堂</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true">
+    <span id="readingProgress"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="返回课程总览">
+      <span class="brand-mark" aria-hidden="true">野</span>
+      <span class="brand-copy">
+        <strong>林野课堂</strong>
+        <small>FIELD NOTES</small>
+      </span>
+    </a>
+
+    <div class="top-actions">
+      <button class="icon-button search-trigger" type="button" aria-label="搜索笔记" title="搜索笔记">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="m16 16 4 4"></path>
+        </svg>
+        <span class="search-label">搜索</span>
+        <kbd>⌘ K</kbd>
+      </button>
+      <button class="icon-button" id="printButton" type="button" aria-label="打印笔记" title="打印笔记">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"></path>
+          <path d="M7 14h10v6H7z"></path>
+          <circle cx="18" cy="12" r=".8" class="icon-fill"></circle>
+        </svg>
+      </button>
+      <button class="icon-button" id="themeButton" type="button" aria-label="切换深色模式" title="切换深色模式">
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 15.2A8 8 0 0 1 8.8 4 8 8 0 1 0 20 15.2Z"></path>
+        </svg>
+      </button>
+      <button class="mobile-menu-button" id="menuButton" type="button" aria-label="打开章节目录" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="site-shell">
+    <aside class="sidebar" id="sidebar" aria-label="章节目录">
+      <div class="course-label">
+        <span>COURSE / 01</span>
+        <strong>人工智能</strong>
+        <small>资源环境主题</small>
+      </div>
+
+      <nav class="chapter-nav">
+        <a href="#overview" class="active"><span>00</span>课程总览</a>
+        <a href="#goals"><span>01</span>学习目标与主线</a>
+        <a href="#ai-map"><span>02</span>认识 AI</a>
+        <a href="#research"><span>03</span>明确研究方向</a>
+        <a href="#collaboration"><span>04</span>思考与执行分工</a>
+        <a href="#github"><span>05</span>GitHub 与部署</a>
+        <a href="#practice"><span>06</span>项目实践闭环</a>
+        <a href="#experience"><span>07</span>关键经验</a>
+        <a href="#self-test"><span>08</span>自测问题</a>
+        <a href="#checklist"><span>09</span>结课行动清单</a>
+        <a href="#summary"><span>10</span>课程总结</a>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="sidebar-note-dot"></span>
+        <p>把知识变成项目，<br>把项目变成可访问的成果。</p>
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero" id="overview" data-nav-section>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+        <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+
+        <div class="hero-content reveal">
+          <p class="eyebrow"><span></span> DIGITAL FIELD NOTEBOOK</p>
+          <h1>AI 人工智能<br><em>课程综合学习笔记</em></h1>
+          <p class="hero-intro">
+            从认识 AI 到完成一个可访问的成果：梳理工具协作、GitHub 发布与资源环境课题实践，
+            留下一份能够复用的学习地图。
+          </p>
+
+          <div class="hero-tags" aria-label="笔记主题">
+            <span>资源环境</span>
+            <span>AI 工具协作</span>
+            <span>GitHub Pages</span>
+            <span>实战为王</span>
+          </div>
+        </div>
+
+        <div class="hero-footer reveal">
+          <div class="hero-stat">
+            <span>整理日期</span>
+            <strong>2026.12.12</strong>
+          </div>
+          <div class="hero-stat">
+            <span>预计阅读</span>
+            <strong id="readTime">约 8 分钟</strong>
+          </div>
+          <div class="hero-stat">
+            <span>内容章节</span>
+            <strong>10 Chapters</strong>
+          </div>
+          <a class="begin-reading" href="#goals">
+            开始阅读
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
+
+      <article class="notebook" id="notebook">
+        <section class="chapter" id="goals" data-nav-section data-chapter="01">
+          <header class="chapter-heading reveal">
+            <p class="chapter-kicker">ORIENTATION</p>
+            <span class="chapter-number">01</span>
+            <h2>课程目标与学习主线</h2>
+            <p class="chapter-lead">
+              这门课程的重点不只是在工具清单上增加几个名字，而是建立一条能够反复使用的工作主线。
+            </p>
+          </header>
+
+          <div class="flow-card reveal">
+            <span>明确问题</span><i>→</i>
+            <span>梳理方案</span><i>→</i>
+            <span>工具执行</span><i>→</i>
+            <span>保存展示</span><i>→</i>
+            <span>持续迭代</span>
+          </div>
+
+          <div class="principle-grid reveal">
+            <article>
+              <span>01</span>
+              <h3>目标先于工具</h3>
+              <p>先说明要解决的问题，再选择适合的 AI。</p>
+            </article>
+            <article>
+              <span>02</span>
+              <h3>原理重于产品</h3>
+              <p>产品会变化，而生成、验证与迭代的流程相对稳定。</p>
+            </article>
+            <article>
+              <span>03</span>
+              <h3>成果必须可见</h3>
+              <p>笔记、网页、代码和仓库都是学习结果，也是新的起点。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="chapter" id="ai-map" data-nav-section data-chapter="02">
+          <header class="chapter-heading reveal">
+            <p class="chapter-kicker">LANDSCAPE</p>
+            <span class="chapter-number">02</span>
+            <h2>认识 AI：从“会聊天”到“能干活”</h2>
+            <p class="chapter-lead">
+              评价一个 AI 是否适合，不应只看它是否“最聪明”，更要看它能否在具体任务中完成闭环。
+            </p>
+          </header>
+
+          <div class="table-wrap reveal">
+            <table>
+              <thead>
+                <tr>
+                  <th>类型</th>
+                  <th>常见工具</th>
+                  <th>主要用途</th>
+                  <th>使用时要注意</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="table-label">通用对话类</span></td>
+                  <td>ChatGPT、DeepSeek、文心一言、通义千问、Kimi、豆包</td>
+                  <td>知识问答、写作、梳理思路、生成方案</td>
+                  <td>结果需要核对，流畅表达不等于事实正确</td>
+                </tr>
+                <tr>
+                  <td><span class="table-label">编程自动化类</span></td>
+                  <td>Codex、GitHub Copilot</td>
+                  <td>代码生成、文件处理、仓库操作、部署辅助</td>
+                  <td>明确任务边界，并通过运行和测试验证结果</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout reveal">
+            <span class="callout-icon" aria-hidden="true">↗</span>
+            <div>
+              <strong>趋势判断</strong>
+              <p>AI 正在从“回答问题”走向“完成任务”。好的工具不只给出答案，还应产出能够检查、修改和复用的结果。</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="research" data-nav-section data-chapter="03">
+          <header class="chapter-heading reveal">
+            <p class="chapter-kicker">RESEARCH DESIGN</p>
+            <span class="chapter-number">03</span>
+            <h2>围绕资源环境课题明确研究方向</h2>
+            <p class="chapter-lead">
+              背景越具体，AI 给出的结果越可用。一个有效的课题说明至少应当交代对象、问题、边界、数据和成果。
+            </p>
+          </header>
+
+          <div class="detail-list reveal">
+            <div><span>研究对象</span><p>准备研究哪个资源环境问题。</p></div>
+            <div><span>现实背景</span><p>为什么值得研究，当前有什么困难。</p></div>
+            <div><span>研究边界</span><p>本次只解决什么问题，哪些暂不涉及。</p></div>
+            <div><span>数据条件</span><p>能够获得哪些数据，数据来自哪里。</p></div>
+            <div><span>预期成果</span><p>需要形成报告、网页、数据结果还是演示系统。</p></div>
+          </div>
+
+          <div class="prompt-card reveal" data-search-text="提示词模板 资源环境 课题背景 研究边界 数据来源 输出清单">
+            <div class="prompt-toolbar">
+              <div>
+                <span class="terminal-dots"><i></i><i></i><i></i></span>
+                <strong>课题提示词模板</strong>
+              </div>
+              <button class="copy-button" id="copyPrompt" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="8" y="8" width="12" height="12" rx="2"></rect>
+                  <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path>
+                </svg>
+                复制提示词
+              </button>
+            </div>
+            <pre id="promptText"><code>我正在学习人工智能，并准备围绕“资源环境”开展一个小型课题。
+
+课题背景：{补充现实问题与研究对象}
+已掌握条件：{补充数据、软件、时间和技能}
+希望解决的问题：{写出一个明确问题}
+限制条件：{说明研究边界、数据限制和输出要求}
+
+请你：
+1. 将问题拆成 3—5 个可研究的小问题；
+2. 区分已知事实、合理假设和待验证内容；
+3. 给出可能的数据来源与分析方法；
+4. 设计一个能够在课程周期内完成的最小成果；
+5. 输出后续执行清单。</code></pre>
+          </div>
+
+          <p class="chapter-aside reveal">
+            如果 AI 给出看似合理但无法验证的结论，应要求它补充依据，或者把该结论标记为“假设”，再通过数据和资料核实。
+          </p>
+        </section>
+
+        <section class="chapter" id="collaboration" data-nav-section data-chapter="04">
+          <header class="chapter-heading reveal">
+            <p class="chapter-kicker">TOOL COLLABORATION</p>
+            <span class="chapter-number">04</span>
+            <h2>DeepSeek × Codex：思考与执行分工</h2>
+            <p class="chapter-lead">
+              两者并不是互相替代，而是前后衔接：一个帮助想清楚，一个帮助做出来。
+            </p>
+          </header>
+
+          <div class="split-panel reveal">
+            <div>
+              <span class="split-tag">THINK</span>
+              <strong>DeepSeek</strong>
+              <p>会思考、会整理、会解释。参与研究思路、知识问答和内容生成。</p>
+            </div>
+            <span class="split-plus" aria-hidden="true">×</span>
+            <div>
+              <span class="split-tag">BUILD</span>
+              <strong>Codex</strong>
+              <p>会写代码、会处理文件、会把方案落地。负责工程实现、仓库操作与部署。</p>
+            </div>
+          </div>
+
+          <ol class="step-list reveal">
+            <li><span>01</span><p>梳理问题、研究路径和内容结构。</p></li>
+            <li><span>02</span><p>把内容结构改写成清晰、可执行的开发要求。</p></li>
+            <li><span>03</span><p>创建页面、处理文件并检查实现结果。</p></li>
+            <li><span>04</span><p>根据问题反馈，继续修改内容或实现。</p></li>
+            <li><span>05</span><p>在 GitHub 中保存版本，形成可展示的最终成果。</p></li>
+          </ol>
+
+          <div class="warning-card reveal">
+            <span>SECURITY</span>
+            <div>
+              <strong>密钥只应存在于私密配置中</strong>
+              <p>
+                API Key 不能写进公开网页、聊天记录或 GitHub 仓库。如果密钥意外公开，应立即撤销并重新生成。
+                实际配置模型时，应以所用工具版本支持的功能为准。
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter" id="github" data-nav-section data-chapter="05">
+          <header class="chapter-heading reveal">
+            <p class="chapter-kicker">VERSION &amp; PUBLISH</p>
+            <span class="chapter-number">05</span>
+            <h2>GitHub：让成果可保存、可访问</h2>
+            <p class="chapter-lead">
+              GitHub 同时承担版本记录、项目说明和成果发布的角色。
+            </p>
+          </header>
+
+          <div class="concept-grid reveal">
+            <article><small>01</small><h3>Repository</h3><strong>仓库</strong><p>保存项目文件及其历史，相当于一个线上档案袋。</p></article>
+            <article><small>02</small><h3>Commit</h3><strong>提交</strong><p>记录一次有意义的修改，保存可回溯的版本。</p></article>
+            <article><small>03</small><h3>Branch</h3><strong>分支</strong><p>在不影响主版本的情况下试验和改进。</p></article>
+            <article><small>04</small><h3>GitHub Pages</h3><strong>静态发布</strong><p>把仓库中的 HTML、CSS 和 JavaScript 变成网站。</p></article>
+          </div>
+
+          <div class="publish-route reveal">
+            <span>整理内容</span><b>→</b>
+            <span>编写网页</span><b>→</b>
+            <span>提交文件</span><b>→</b>
+            <span>启用 Pages</span><b>→</b>
+            <span>公开链接</span>
+          </div>
+
+          <div class="check-panel reveal">
+            <h3>页面没有正常显示时</h3>
+            <ul>
+              <li>确认仓库默认分支与 Pages 配置。</li>
+              <li>确认 <code>index.html</code> 位于发布目录。</li>
+              <li>检查 CSS、JavaScript 与图片路径。</li>
+              <li>查看 Pages 构建状态与浏览器缓存。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="chapter" id="practice" data-nav-section data-chapter="06">
+          <header class="chapter-heading reveal">
+            <p class="chapter-kicker">PROJECT LOOP</p>
+            <span class="chapter-number">06</span>
+            <h2>资源环境项目的实践闭环</h2>
+            <p class="chapter-lead">
+              从最小可行成果开始，让思路、实现和反馈形成一个可以继续生长的循环。
+            </p>
+          </header>
+
+          <div class="loop-grid reveal">
+            <article><span>1</span><h3>确定小问题</h3><p>不追求一次覆盖整个资源环境领域。</p></article>
+            <article><span>2</span><h3>整理可信输入</h3><p>明确数据来源、时间范围和限制。</p></article>
+            <article><span>3</span><h3>生成方案</h3><p>获得问题拆解、方法建议与检查清单。</p></article>
+            <article><span>4</span><h3>做出成果</h3><p>形成结构化报告或信息展示网页。</p></article>
+            <article><span>5</span><h3>记录过程</h3><p>用 README 说明目标、方法和使用方法。</p></article>
+            <article><span>6</span><h3>公开迭代</h3><p>展示成果，根据反馈继续改进。</p></article>
+          </div>
+
+          <blockquote class="quote-block reveal">
+            “最值得保留的不只是最后网页，还有问题是如何被拆解的、AI 提供了哪些帮助、哪些内容经过验证，以及哪些问题仍未解决。”
+          </blockquote>
+        </section>
+
+        <section class="chapter" id="experience" data-nav-section data-chapter="07">
+          <header class="chapter-heading reveal">
+            <p class="chapter-kicker">TAKEAWAYS</p>
+            <span class="chapter-number">07</span>
+            <h2>课程中的五个关键经验</h2>
+          </header>
+
+          <div class="takeaway-list reveal">
+            <article>
+              <span>01</span>
+              <div><h3>先定义问题，再调用工具</h3><p>输入背景、任务、限制和输出格式后，AI 的结果才更容易使用。</p></div>
+            </article>
+            <article>
+              <span>02</span>
+              <div><h3>对 AI 输出保持核验意识</h3><p>重要结论应能追溯到数据、文献或可重复的实验过程。</p></div>
+            </article>
+            <article>
+              <span>03</span>
+              <div><h3>工具协作优于单一工具依赖</h3><p>对话模型负责探索，编程代理负责执行，二者共同完成想法到成果的转换。</p></div>
+            </article>
+            <article>
+              <span>04</span>
+              <div><h3>GitHub 不只是上传文件</h3><p>清晰的目录、README 和提交记录，会让项目更容易维护和分享。</p></div>
+            </article>
+            <article>
+              <span>05</span>
+              <div><h3>安全习惯从第一次提交开始</h3><p>密钥、账号信息和个人敏感资料不应进入公开仓库。</p></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="chapter" id="self-test" data-nav-section data-chapter="08">
+          <header class="chapter-heading reveal">
+            <p class="chapter-kicker">SELF CHECK</p>
+            <span class="chapter-number">08</span>
+            <h2>自测问题</h2>
+            <p class="chapter-lead">合上教程后，用这些问题检查自己是否真正掌握了课程主线。</p>
+          </header>
+
+          <div class="question-grid reveal">
+            <div><span>Q1</span><p>通用对话类 AI 与编程自动化类 AI 的主要差别是什么？</p></div>
+            <div><span>Q2</span><p>为什么描述课题时必须说明研究边界和预期成果？</p></div>
+            <div><span>Q3</span><p>DeepSeek 与 Codex 分别承担什么角色？</p></div>
+            <div><span>Q4</span><p>仓库、提交、分支和 Pages 各解决什么问题？</p></div>
+            <div><span>Q5</span><p>网页部署失败时，最先检查哪些路径和配置？</p></div>
+            <div><span>Q6</span><p>为什么 API Key 不能上传到公开仓库？</p></div>
+            <div><span>Q7</span><p>怎样判断一次 AI 项目形成了“从问题到成果”的闭环？</p></div>
+          </div>
+        </section>
+
+        <section class="chapter" id="checklist" data-nav-section data-chapter="09">
+          <header class="chapter-heading reveal">
+            <p class="chapter-kicker">ACTION LIST</p>
+            <span class="chapter-number">09</span>
+            <h2>结课行动清单</h2>
+            <p class="chapter-lead">勾选后会自动保存在当前浏览器中，方便下次继续。</p>
+          </header>
+
+          <div class="action-checklist reveal" id="actionChecklist">
+            <label><input type="checkbox"><span>用一个段落写清自己的资源环境研究问题</span></label>
+            <label><input type="checkbox"><span>补充数据来源、研究边界和预期成果</span></label>
+            <label><input type="checkbox"><span>让 AI 生成任务拆分与执行清单</span></label>
+            <label><input type="checkbox"><span>完成一个最小可行成果，并实际运行检查</span></label>
+            <label><input type="checkbox"><span>编写 README，说明项目目标、方法与使用方式</span></label>
+            <label><input type="checkbox"><span>将成果上传到 GitHub，并检查目录与文件链接</span></label>
+            <label><input type="checkbox"><span>启用 GitHub Pages，确认公开链接可以访问</span></label>
+            <label><input type="checkbox"><span>检查仓库中没有 API Key、密码或其他敏感信息</span></label>
+            <label><input type="checkbox"><span>记录最有效的方法和仍需解决的问题</span></label>
+          </div>
+        </section>
+
+        <section class="chapter summary-chapter" id="summary" data-nav-section data-chapter="10">
+          <header class="chapter-heading reveal">
+            <p class="chapter-kicker">CLOSING NOTE</p>
+            <span class="chapter-number">10</span>
+            <h2>课程总结</h2>
+          </header>
+          <div class="summary-card reveal">
+            <span class="summary-mark" aria-hidden="true">“</span>
+            <p>
+              以具体问题为起点，让对话模型协助思考，让编程代理负责执行，再用 GitHub 保存和展示成果。
+              资源环境主题提供实践场景，而“理解原理、重视验证、完成闭环、持续迭代”则是面对新工具和新课题时仍然有效的方法。
+            </p>
+          </div>
+        </section>
+      </article>
+
+      <footer class="site-footer">
+        <div>
+          <strong>林野课堂 · AI 课程笔记</strong>
+          <p>知识不在收藏夹里，而在一次真实的实践中。</p>
+        </div>
+        <a href="#overview">回到顶部 ↑</a>
+      </footer>
+    </main>
+  </div>
+
+  <dialog class="search-dialog" id="searchDialog">
+    <div class="search-dialog-head">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5"></circle>
+        <path d="m16 16 4 4"></path>
+      </svg>
+      <input id="searchInput" type="search" placeholder="搜索章节或关键词…" autocomplete="off">
+      <button id="closeSearch" type="button" aria-label="关闭搜索">ESC</button>
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-hint">输入关键词，例如“GitHub”“研究边界”“API Key”。</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
